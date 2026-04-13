@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #1a1a1a;
+  color: #e8e8ec;
+  font-family: 'Instrument Sans', sans-serif;
+}
+
+#canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+/* ─── Scroll content overlay ─── */
+.scroll-content {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.section {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  padding: 0 8vw;
+  margin-top: 4vw;
+}
+
+/* ─── Hero section ─── */
+.section-hero {
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: none;
+}
+
+.subtitle {
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+  font-weight: 300;
+  color: #7a7a88;
+  margin-top: 16px;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: none;
+}
+
+/* ─── Inner sections ─── */
+.section-2,
+.section-4 {
+  align-items: flex-start;
+}
+
+.section-3 {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: none;
+}
+
+.section-text {
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  font-weight: 300;
+  color: #7a7a88;
+  margin-top: 10px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: none;
+}
+
+/* ─── Visible state (triggered by JS) ─── */
+.visible .title,
+.visible .subtitle,
+.visible .section-title,
+.visible .section-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.visible .title {
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.visible .subtitle {
+  transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+}
+
+.visible .section-title {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.visible .section-text {
+  transition: opacity 0.6s ease 0.15s, transform 0.6s ease 0.15s;
+}
