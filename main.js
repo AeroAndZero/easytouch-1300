@@ -92,7 +92,7 @@ gltfLoader.setDRACOLoader(dracoLoader);
 
 // Load the keyboard model
 gltfLoader.load(
-  'EasyTouch 1300 - modified.glb',
+  './easytouch1300.glb',
   (gltf) => {
     const model = gltf.scene;
 
